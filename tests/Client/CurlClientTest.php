@@ -1,22 +1,22 @@
 <?php namespace Phabricator\Tests\Client;
 
-use BuildR\TestTools\BuildR_TestCase;
+use Phabricator\Tests\TestCase;
 use Phabricator\Client\Curl\CurlClient;
 
-class CurlClientTest extends BuildR_TestCase {
+class CurlClientTest extends TestCase {
 
     /**
      * @type \Phabricator\Client\Curl\CurlClient
      */
     protected $client;
 
-    public function setUp() {
+    public function setUp(): void {
         $this->client = new CurlClient();
 
         parent::setUp();
     }
 
-    public function tearDown() {
+    public function tearDown(): void {
         parent::tearDown();
 
         unset($this->client);

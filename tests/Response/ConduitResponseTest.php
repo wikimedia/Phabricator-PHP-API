@@ -1,24 +1,22 @@
 <?php namespace Phabricator\Tests\Response;
 
-use BuildR\TestTools\BuildR_TestCase;
+use Phabricator\Tests\TestCase;
 use Phabricator\Response\ConduitResponse;
 
-class ConduitResponseTest extends BuildR_TestCase {
+class ConduitResponseTest extends TestCase {
 
     protected $validResponse = '{"result":"zolli-hu-03","error_code":null,"error_info":null}';
     protected $invalidResponse = '{"result":null,"error_code":"ERR-CONDUIT-CALL","error_info":"API Method \"conduit.query\" does not define these parameters: \'status\'."}';
 
-    /**
-     * @expectedException \Phabricator\Exception\RuntimeException
-     */
     public function testItThrowsExceptionWhenGivenJsonIsMalformed() {
+        $this->expectException(\Phabricator\Exception\RuntimeException::class);
         $options = ['methodParams' => ['{malformed json}']];
-        $this->invokeMethod(ConduitResponse::class, 'processRawResponse', NULL, $options);
+        $this->invokeMethod(ConduitResponse::class, 'processRawResponse', new ConduitResponse($this->validResponse), $options);
     }
 
     public function testIsProcessValidMessages() {
         $options = ['methodParams' => [$this->validResponse]];
-        $result = $this->invokeMethod(ConduitResponse::class, 'processRawResponse', NULL, $options);
+        $result = $this->invokeMethod(ConduitResponse::class, 'processRawResponse', new ConduitResponse($this->validResponse), $options);
 
         $this->assertArrayHasKey('result', $result);
         $this->assertArrayHasKey('error_code', $result);

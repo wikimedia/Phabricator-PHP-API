@@ -8,5 +8,4 @@
 /vendor/
 composer.lock
 
-# Build Process output files
-build/output/*
+.phpunit.result.cache

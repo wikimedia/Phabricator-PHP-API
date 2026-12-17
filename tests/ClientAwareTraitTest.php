@@ -1,23 +1,22 @@
 <?php namespace Phabricator\Tests;
 
-use BuildR\TestTools\BuildR_TestCase;
 use Phabricator\Client\Curl\CurlClient;
 use Phabricator\Tests\Fixtures\Traits\ClientAwareTraitImpl;
 
-class ClientAwareTraitTest extends BuildR_TestCase {
+class ClientAwareTraitTest extends TestCase {
 
     /**
      * @type \Phabricator\Tests\Fixtures\Traits\ClientAwareTraitImpl
      */
     protected $impl;
 
-    public function setUp(){
+    public function setUp(): void {
         parent::setUp();
 
         $this->impl = new ClientAwareTraitImpl();
     }
 
-    public function tearDown() {
+    public function tearDown(): void {
         parent::tearDown();
 
         unset($this->impl);
