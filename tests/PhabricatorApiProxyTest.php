@@ -37,7 +37,7 @@ class PhabricatorApiProxyTest extends BuildR_TestCase {
     }
 
     /**
-     * @expectedException \BuildR\Foundation\Exception\RuntimeException
+     * @expectedException \Phabricator\Exception\RuntimeException
      * @expectedExceptionMessage This handler class (Phabricator\Handler\Conduit\NonExistingHandler) not found!
      */
     public function testItThrowsExceptionWhenTryToPushNonExistingHandler() {
@@ -105,7 +105,7 @@ class PhabricatorApiProxyTest extends BuildR_TestCase {
     }
 
     /**
-     * @expectedException \BuildR\Foundation\Exception\Exception
+     * @expectedException \Phabricator\Exception\RuntimeException
      * @expectedExceptionMessage The arguments not contains the method name!
      */
     public function testItThrowsExceptionWhenMalformedArguments() {

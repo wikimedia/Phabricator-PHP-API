@@ -1,6 +1,6 @@
 <?php namespace Phabricator\Client\Curl;
 
-use BuildR\Foundation\Exception\RuntimeException;
+use Phabricator\Exception\RuntimeException;
 use Phabricator\Phabricator;
 
 /**
@@ -51,7 +51,7 @@ class CurlRequest {
      * @param int $option
      * @param mixed $value
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      *
      * @return \Phabricator\Client\Curl\CurlRequest
      */
@@ -98,7 +98,11 @@ class CurlRequest {
      * Close the current request
      */
     public function close() {
-        curl_close($this->handler);
+        // curl_close() does nothing since PHP 8.0 and is deprecated in PHP 8.5.
+        if (PHP_VERSION_ID < 80000) {
+            curl_close($this->handler);
+        }
+        $this->handler = NULL;
     }
 
     /**
@@ -106,7 +110,7 @@ class CurlRequest {
      *
      * @param bool $returnTransfer Returns the returned response
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      *
      * @return array|\stdClass
      *
@@ -124,7 +128,7 @@ class CurlRequest {
         if(curl_errno($this->handler)) {
             $format = [curl_errno($this->handler), curl_error($this->handler)];
             $this->close();
-            throw RuntimeException::createByFormat('Error executing request, error code: %s, Message: %s', $format);
+            throw new RuntimeException(vsprintf('Error executing request, error code: %s, Message: %s', $format));
         }
 
         return $result;

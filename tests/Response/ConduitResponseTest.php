@@ -9,7 +9,7 @@ class ConduitResponseTest extends BuildR_TestCase {
     protected $invalidResponse = '{"result":null,"error_code":"ERR-CONDUIT-CALL","error_info":"API Method \"conduit.query\" does not define these parameters: \'status\'."}';
 
     /**
-     * @expectedException \BuildR\Foundation\Exception\Exception
+     * @expectedException \Phabricator\Exception\RuntimeException
      */
     public function testItThrowsExceptionWhenGivenJsonIsMalformed() {
         $options = ['methodParams' => ['{malformed json}']];

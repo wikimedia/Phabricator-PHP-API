@@ -72,7 +72,7 @@ class CurlClient implements ClientInterface {
      * @param \Phabricator\Client\Curl\CurlRequest $request
      * @param $options
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      *
      * @codeCoverageIgnore
      */

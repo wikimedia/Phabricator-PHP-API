@@ -123,6 +123,14 @@ methods.
 
 ## Upgrading
 
+### From 2.x
+
+The 3.0.0 release requires PHP 7.1 or later and no longer depends on `buildr/foundation`.
+
+ - Errors throw `\Phabricator\Exception\RuntimeException`, which extends `\RuntimeException`.
+   Catch this class instead of `\BuildR\Foundation\Exception\RuntimeException`.
+ - `\Phabricator\Exception\UnimplementedEndpointException` now extends `\Exception`.
+
 ### From 1.0.0
 
 In the 2.0.0 release the API is changed significantly and the underlying API dramatically.

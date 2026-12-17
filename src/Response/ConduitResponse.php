@@ -1,6 +1,6 @@
 <?php namespace Phabricator\Response;
 
-use BuildR\Foundation\Exception\RuntimeException;
+use Phabricator\Exception\RuntimeException;
 
 /**
  * Object representation of a conduit API response
@@ -39,7 +39,7 @@ class ConduitResponse {
      *
      * @param $rawResult
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      *
      * @return mixed
      */

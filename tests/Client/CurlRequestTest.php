@@ -1,6 +1,6 @@
 <?php namespace Phabricator\Tests\Client;
 
-use BuildR\Foundation\Exception\RuntimeException;
+use Phabricator\Exception\RuntimeException;
 use BuildR\TestTools\BuildR_TestCase;
 use Phabricator\Client\Curl\CurlRequest;
 

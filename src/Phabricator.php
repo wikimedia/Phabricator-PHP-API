@@ -1,6 +1,6 @@
 <?php namespace Phabricator;
 
-use BuildR\Foundation\Exception\RuntimeException;
+use Phabricator\Exception\RuntimeException;
 use Phabricator\ClientAwareTrait;
 use Phabricator\Client\ClientInterface;
 use Phabricator\Client\Curl\CurlClient;
@@ -85,7 +85,7 @@ class Phabricator {
      * @param string $token
      * @param \Phabricator\Client\ClientInterface $client
      */
-    public function __construct($baseUrl, $token, ClientInterface $client = NULL) {
+    public function __construct($baseUrl, $token, ?ClientInterface $client = NULL) {
         if($client === NULL) {
             $client = new CurlClient();
         }
@@ -103,7 +103,7 @@ class Phabricator {
      * @param string $apiName
      * @param string $handlerClassName The handler FQCN
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      */
     public function pushEndpointHandler($apiName, $handlerClassName) {
         if(!class_exists($handlerClassName)) {
@@ -226,7 +226,7 @@ class Phabricator {
      *
      * @param array $arguments The magic method argument array
      *
-     * @throws \BuildR\Foundation\Exception\RuntimeException
+     * @throws \Phabricator\Exception\RuntimeException
      *
      * @return array
      */
