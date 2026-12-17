@@ -27,7 +27,7 @@ Or past this dependency into your composer.json manually
 ```json
 {
   "require": {
-        "wikimedia/phabricator-php-api": "2.0.*"
+        "wikimedia/phabricator-php-api": "^3.0"
     }
 }
 ```
