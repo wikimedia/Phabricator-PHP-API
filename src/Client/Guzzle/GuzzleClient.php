@@ -1,6 +1,6 @@
 <?php namespace Phabricator\Client\Guzzle;
 
-use BuildR\Foundation\Exception\RuntimeException;
+use Phabricator\Exception\RuntimeException;
 use GuzzleHttp\Client;
 use Phabricator\Client\ClientInterface;
 
