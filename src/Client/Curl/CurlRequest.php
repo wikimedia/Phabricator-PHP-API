@@ -57,7 +57,12 @@ class CurlRequest {
      */
     public function setOption($option, $value) {
         //Silence it because errors handled differently
-        $res = @curl_setopt($this->handler, $option, $value);
+        try {
+            $res = @curl_setopt($this->handler, $option, $value);
+        } catch(\ValueError $e) {
+            // PHP 8 throws for an unknown option instead of returning FALSE.
+            $res = FALSE;
+        }
 
         if($res === TRUE) {
             return $this;
