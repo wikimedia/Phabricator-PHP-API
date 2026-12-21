@@ -1,10 +1,10 @@
 <?php namespace Phabricator\Tests\Endpoints;
 
-use BuildR\TestTools\BuildR_TestCase;
+use Phabricator\Tests\TestCase;
 use Phabricator\Client\Curl\CurlClient;
 use Phabricator\Endpoints\BaseEndpoint;
 
-class BaseEndpointHandlerTest extends BuildR_TestCase {
+class BaseEndpointHandlerTest extends TestCase {
 
     public function testItStoreClientCorrectly() {
         $client = new CurlClient();

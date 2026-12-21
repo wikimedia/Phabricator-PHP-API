@@ -1,6 +1,5 @@
 <?php namespace Phabricator\Tests;
 
-use BuildR\TestTools\BuildR_TestCase;
 use Phabricator\Phabricator;
 use Phabricator\Endpoints\Defaults\File;
 use Phabricator\Endpoints\Defaults\Conduit;
@@ -9,7 +8,7 @@ use Phabricator\Tests\Fixtures\Endpoints\UniqueFileHandler;
 use \ReflectionClass;
 use ReflectionMethod;
 
-class PhabricatorApiProxyTest extends BuildR_TestCase {
+class PhabricatorApiProxyTest extends TestCase {
 
     /**
      * @type \Phabricator\Phabricator
@@ -20,13 +19,13 @@ class PhabricatorApiProxyTest extends BuildR_TestCase {
 
     protected $dummyToken = 'cli-as8vrszfsevfshvsef789e';
 
-    public function setUp() {
+    public function setUp(): void {
         parent::setUp();
 
         $this->instance = new Phabricator($this->baseUrl, $this->dummyToken);
     }
 
-    public function tearDown() {
+    public function tearDown(): void {
         parent::tearDown();
 
         unset($this->instance);
@@ -36,11 +35,9 @@ class PhabricatorApiProxyTest extends BuildR_TestCase {
         $this->assertInstanceOf(CurlClient::class, $this->instance->getClient());
     }
 
-    /**
-     * @expectedException \Phabricator\Exception\RuntimeException
-     * @expectedExceptionMessage This handler class (Phabricator\Handler\Conduit\NonExistingHandler) not found!
-     */
     public function testItThrowsExceptionWhenTryToPushNonExistingHandler() {
+        $this->expectException(\Phabricator\Exception\RuntimeException::class);
+        $this->expectExceptionMessage('This handler class (Phabricator\Handler\Conduit\NonExistingHandler) not found!');
         $this->instance->pushEndpointHandler('conduit', 'Phabricator\\Handler\\Conduit\\NonExistingHandler');
     }
 
@@ -104,11 +101,9 @@ class PhabricatorApiProxyTest extends BuildR_TestCase {
         $this->assertEquals(Conduit::class, $result);
     }
 
-    /**
-     * @expectedException \Phabricator\Exception\RuntimeException
-     * @expectedExceptionMessage The arguments not contains the method name!
-     */
     public function testItThrowsExceptionWhenMalformedArguments() {
+        $this->expectException(\Phabricator\Exception\RuntimeException::class);
+        $this->expectExceptionMessage('The arguments not contains the method name!');
         $options = ['methodParams' => [[]]];
         $this->invokeMethod(Phabricator::class, 'getDataByArguments', $this->instance, $options);
     }

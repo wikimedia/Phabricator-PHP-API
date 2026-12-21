@@ -1,12 +1,12 @@
 <?php namespace Phabricator\Tests\Client;
 
 use Phabricator\Exception\RuntimeException;
-use BuildR\TestTools\BuildR_TestCase;
+use Phabricator\Tests\TestCase;
 use Phabricator\Client\Curl\CurlRequest;
 
-class CurlRequestTest extends BuildR_TestCase{
+class CurlRequestTest extends TestCase {
 
-    public function curlOptionDataProvider() {
+    public static function curlOptionDataProvider() {
         return [
             [CURLOPT_AUTOREFERER, TRUE, TRUE],
             [CURLOPT_RETURNTRANSFER, TRUE, TRUE],
@@ -48,7 +48,7 @@ class CurlRequestTest extends BuildR_TestCase{
 
         $handle = $this->getPropertyValue(CurlRequest::class, 'handler', $request);
 
-        $this->assertEquals('Unknown', get_resource_type($handle));
+        $this->assertNull($handle);
     }
 
     public function testItInitializeProperly() {

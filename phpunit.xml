@@ -1,25 +1,18 @@
-<phpunit
-        bootstrap="./bootstrap.php"
-        backupGlobals="false"
-        backupStaticAttributes="false"
-        convertNoticesToExceptions="false"
-        convertErrorsToExceptions="true"
-        convertWarningsToExceptions="true"
-        verbose="true">
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+         convertDeprecationsToExceptions="true"
+         failOnWarning="true">
     <testsuites>
         <testsuite name="Phabricator PHP API">
             <directory suffix="Test.php">./tests</directory>
         </testsuite>
     </testsuites>
-
-    <logging>
-        <log type="coverage-text" target="php://stdout" showUncoveredFiles="false"/>
-    </logging>
-
-    <!-- Generate code coverage report only from the src directory -->
-    <filter>
-        <whitelist>
-            <directory>./src</directory>
-        </whitelist>
-    </filter>
+    <coverage>
+        <include>
+            <directory suffix=".php">./src</directory>
+        </include>
+    </coverage>
 </phpunit>

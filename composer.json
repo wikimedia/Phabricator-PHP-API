@@ -20,14 +20,7 @@
         "php": ">=7.1"
     },
     "require-dev": {
-        "buildr/test-tools": "~1.0",
-        "phing/phing": "~2.0",
-        "phpunit/phpunit": "~5.0",
-        "phploc/phploc": "~3.0",
-        "sebastian/phpcpd": "~2.0",
-        "pdepend/pdepend": "~2.0",
-        "apigen/apigen": "~4.0",
-        "squizlabs/php_codesniffer": "~2.0"
+        "phpunit/phpunit": "^9.6"
     },
     "autoload": {
         "psr-4": {
@@ -44,5 +37,8 @@
     },
     "suggest": {
         "guzzlehttp/guzzle": "Allows you to use the Guzzle based API client"
+    },
+    "scripts": {
+        "test": "phpunit"
     }
 }

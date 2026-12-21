@@ -1,9 +1,9 @@
 <?php namespace Phabricator\Tests\Request;
 
-use BuildR\TestTools\BuildR_TestCase;
+use Phabricator\Tests\TestCase;
 use Phabricator\Request\RequestData;
 
-class RequestDataTest extends BuildR_TestCase {
+class RequestDataTest extends TestCase {
 
     protected $dummyToken = 'api-5sdf48esa1fe8a6fcea';
 
