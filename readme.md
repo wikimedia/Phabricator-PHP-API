@@ -1,15 +1,5 @@
 Forked from [Zolli/Phabricator-PHP-API](https://github.com/Zolli/Phabricator-PHP-API) which is no longer maintained.
 
-[![Build Status](https://ci.zolli.hu/job/PhabricatorAPI/badge/icon)](https://ci.zolli.hu/job/PhabricatorAPI/)
-[![Build Stability](https://status.buildr-framework.io/buildstatus/status_modules.php?jobName=PhabricatorAPI/&type=stability)](https://ci.zolli.hu/job/PhabricatorAPI/)
-[![Code Coverage](https://scrutinizer-ci.com/g/Zolli/Phabricator-PHP-API/badges/coverage.png?b=master)](https://scrutinizer-ci.com/g/Zolli/Phabricator-PHP-API/?branch=master)
-[![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Zolli/Phabricator-PHP-API/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Zolli/Phabricator-PHP-API/?branch=master)
-[![Test Results](https://status.buildr-framework.io/buildstatus/status_modules.php?jobName=PhabricatorAPI&type=tests)](https://ci.zolli.hu/job/PhabricatorAPI/)
-[![CRAP Report](https://status.buildr-framework.io/buildstatus/status_modules.php?jobName=PhabricatorAPI&type=crap)](https://ci.zolli.hu/job/PhabricatorAPI/)
-[![Dependency Status](https://www.versioneye.com/user/projects/5694edc7af789b0043000c0c/badge.svg?style=flat)](https://www.versioneye.com/user/projects/5694edc7af789b0043000c0c)
-[![PHP7 Status](https://img.shields.io/badge/PHP7-tested-8892BF.svg)](https://github.com/BuildrPHP/Test-Tools)
-
-
 # Phabricator PHP API (Conduit client)
 
 This is a PHP based client for Phabricator API. [Phabricator](http://phabricator.org) is an open source, software engineering platform, built in PHP, and it has a very nice API called **Conduit**.
@@ -29,7 +19,7 @@ For all available endpoint and method name, see the [Conduit Application](https:
 Run this command inside your project
 
 ```
-composer require zolli/phabricator-php-api
+composer require wikimedia/phabricator-php-api
 ```
 
 Or past this dependency into your composer.json manually
@@ -37,7 +27,7 @@ Or past this dependency into your composer.json manually
 ```json
 {
   "require": {
-        "zolli/phabricator-php-api": "2.0.*"
+        "wikimedia/phabricator-php-api": "2.0.*"
     }
 }
 ```
@@ -147,13 +137,9 @@ Main API Differences:
  - Now not using exceptions from global namespace, instead use `buildr/foundation` package exceptions
  - Clients not responsible for request data formatting.
 
-## API Documentation
-
-The 2.0.0 release API documentation is available here: [API Documentation](https://ci.zolli.hu/job/Phabricator%20PHP%20API/4/artifact/build/output/release/Phabricator%20PHP%20API-doc-2.0.0.git-237.zip)
-
 ## Contribution
 
-[Project link](https://project.zolli.hu/projects/PHA/issues/)
+[Issue tracker](https://phabricator.wikimedia.org/)
 
 For contribution guide and coding standard please visit our [Coding Standard Repository](https://github.com/BuildrPHP/Coding-Standard)
 
